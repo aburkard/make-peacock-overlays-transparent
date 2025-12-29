@@ -1,0 +1,53 @@
+/* Peacock Transparent Overlay - Make video player controls see-through */
+
+/* Remove black backgrounds from overlay containers */
+.playback-overlay__container,
+.playback-overlay__container-upper-controls,
+.playback-controls__container,
+.playback-header__container {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Also target any pseudo-elements that might have gradients */
+.playback-overlay__container::before,
+.playback-overlay__container::after,
+.playback-overlay__container-upper-controls::before,
+.playback-overlay__container-upper-controls::after,
+.playback-controls__container::before,
+.playback-controls__container::after,
+.playback-header__container::before,
+.playback-header__container::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Add text shadow to keep text readable against video */
+.playback-metadata__container,
+.playback-metadata__container-title,
+.playback-metadata__container-info,
+.playback-time-elapsed__container,
+.playback-header__title {
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Add drop shadow to control buttons/icons for visibility */
+.playback-button,
+.playback-button-icon {
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.8)) !important;
+}
+
+/* Ensure the scrubber track remains visible */
+.rc-slider-rail {
+  background-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.rc-slider-track {
+  background-color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.rc-slider-handle {
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.8)) !important;
+}

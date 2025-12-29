@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Peacock feather eye shape with transparency indicator -->
+  <defs>
+    <linearGradient id="featherGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00A86B;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#0077B6;stop-opacity:0.7" />
+      <stop offset="100%" style="stop-color:#5E60CE;stop-opacity:0.4" />
+    </linearGradient>
+  </defs>
+  <!-- Outer feather shape -->
+  <ellipse cx="64" cy="64" rx="56" ry="48" fill="url(#featherGrad)" stroke="#004D40" stroke-width="3"/>
+  <!-- Inner eye -->
+  <ellipse cx="64" cy="64" rx="28" ry="24" fill="#001F3F" stroke="#00A86B" stroke-width="2"/>
+  <!-- Pupil with transparency checkerboard hint -->
+  <circle cx="64" cy="64" r="12" fill="#E8E8E8"/>
+  <circle cx="64" cy="64" r="12" fill="rgba(0,168,107,0.5)"/>
+  <!-- Highlight -->
+  <circle cx="58" cy="58" r="4" fill="white" opacity="0.8"/>
+</svg>
