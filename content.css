@@ -1,16 +1,23 @@
 /* Peacock Transparent Overlay - Make video player controls see-through */
 
-/* Remove black backgrounds from overlay containers */
+/* ===== Remove black backgrounds from overlay containers ===== */
+
+/* Old class-based selectors */
 .playback-overlay__container,
 .playback-overlay__container-upper-controls,
 .playback-controls__container,
-.playback-header__container {
+.playback-header__container,
+/* New data-testid selectors (obfuscated class names) */
+[data-testid="overlay"],
+[data-testid="overlay"] > div,
+[data-testid="playback-upper-controls"],
+[data-testid="playback-lower-controls"] {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
 }
 
-/* Also target any pseudo-elements that might have gradients */
+/* Pseudo-elements that might have gradients */
 .playback-overlay__container::before,
 .playback-overlay__container::after,
 .playback-overlay__container-upper-controls::before,
@@ -18,28 +25,67 @@
 .playback-controls__container::before,
 .playback-controls__container::after,
 .playback-header__container::before,
-.playback-header__container::after {
+.playback-header__container::after,
+[data-testid="overlay"]::before,
+[data-testid="overlay"]::after,
+[data-testid="overlay"] > div::before,
+[data-testid="overlay"] > div::after,
+[data-testid="playback-upper-controls"]::before,
+[data-testid="playback-upper-controls"]::after,
+[data-testid="playback-lower-controls"]::before,
+[data-testid="playback-lower-controls"]::after {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
 }
 
-/* Add text shadow to keep text readable against video */
+/* Empty div that may act as a gradient scrim */
+[data-testid="playback-lower-controls"] ~ div:not([data-testid="video-id"]) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* ===== Text shadows for readability ===== */
+
+/* Old selectors */
 .playback-metadata__container,
 .playback-metadata__container-title,
 .playback-metadata__container-info,
 .playback-time-elapsed__container,
-.playback-header__title {
+.playback-header__title,
+/* New selectors */
+[data-testid="header-title"],
+[data-testid="metadata-title"],
+[data-testid="metadata-description"],
+[data-testid="metadata"] span,
+[data-testid="elapsed-time"],
+[data-testid="duration-time"],
+[data-testid="badge-live"] {
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7) !important;
 }
 
-/* Add drop shadow to control buttons/icons for visibility */
+/* ===== Drop shadows on buttons/icons ===== */
+
+/* Old selectors */
 .playback-button,
-.playback-button-icon {
+.playback-button-icon,
+/* New selectors */
+[data-testid="play-button"],
+[data-testid="rewind-button"],
+[data-testid="forward-button"],
+[data-testid="fullscreen-icon"],
+[data-testid="close-button"],
+[data-testid="more-info-button"],
+[data-testid="language-settings-button"],
+[data-testid="gotolive-button"],
+[data-testid="playback-mute-volume"] {
   filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.8)) !important;
 }
 
-/* Ensure the scrubber track remains visible */
+/* ===== Scrubber track visibility ===== */
+
+/* Old rc-slider selectors */
 .rc-slider-rail {
   background-color: rgba(255, 255, 255, 0.3) !important;
 }
@@ -49,5 +95,15 @@
 }
 
 .rc-slider-handle {
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.8)) !important;
+}
+
+/* New scrubber selectors */
+[data-testid="scrubber-bar"] {
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.8)) !important;
+}
+
+[data-testid="playback-volume-scrubber-bar"],
+[data-testid="playback-volume-thumb"] {
   filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.8)) !important;
 }
